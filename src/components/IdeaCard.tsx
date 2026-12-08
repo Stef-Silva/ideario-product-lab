@@ -20,6 +20,9 @@ function IdeaCard({ idea, currentUserId, hasVoted, isVoting, onToggleVote, onEdi
             <span className="rounded-full bg-indigo-50 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-indigo-700">
               {isAuthor ? "Sua ideia" : "Ideia da equipe"}
             </span>
+            <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-slate-600">
+              {idea.category}
+            </span>
             <span className="text-xs text-slate-400">por {idea.author_name} · {publishedDate}</span>
           </div>
           <h3 className="break-words text-lg font-semibold leading-7 text-slate-900">{idea.title}</h3>

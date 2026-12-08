@@ -27,6 +27,8 @@ As pessoas podem votar nas propostas para destacar as mais promissoras e ajudar 
 - Habilitar RLS em toda tabela.
 - Definir políticas explícitas para cada tabela, cobrindo as operações necessárias.
 - `public.idea_comments`: usuários autenticados podem ler e publicar comentários de 1 a 300 caracteres; apenas a pessoa autora pode editar ou apagar o próprio comentário.
+- `public.ideas.category`: cada ideia tem uma categoria única, entre `Produto`, `Marketing` e `Interno`.
+- Toda mudança de schema deve seguir a skill `nova-tabela` (`.agents/skills/nova-tabela/SKILL.md`).
 - Fazer toda mudança de schema por meio de migration versionada em `supabase/migrations/`.
 - Nunca incluir nem usar a chave `service_role` no frontend.
 

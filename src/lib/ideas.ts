@@ -2,17 +2,20 @@ import { supabase } from "./supabase";
 import type { Tables, TablesInsert, TablesUpdate } from "../types/database";
 
 export type IdeaBoardRow = Tables<"idea_board">;
+export type IdeaCategory = "Produto" | "Marketing" | "Interno";
+export const ideaCategories: IdeaCategory[] = ["Produto", "Marketing", "Interno"];
 export type Idea = {
   id: string;
   author_id: string;
   title: string;
   description: string;
+  category: IdeaCategory;
   created_at: string;
   vote_count: number;
   author_name: string;
   voter_names: string[];
 };
-export type IdeaDraft = { title: string; description: string };
+export type IdeaDraft = { title: string; description: string; category: IdeaCategory };
 export type IdeaComment = {
   id: string;
   idea_id: string;
@@ -24,12 +27,16 @@ export type IdeaComment = {
 
 function normalizeIdea(row: IdeaBoardRow): Idea {
   if (row.id === null || row.author_id === null || row.title === null ||
-      row.description === null || row.created_at === null || row.vote_count === null) {
+      row.description === null || row.category === null || row.created_at === null || row.vote_count === null) {
     throw new Error("O quadro retornou uma ideia incompleta.");
+  }
+  if (!ideaCategories.includes(row.category as IdeaCategory)) {
+    throw new Error("O quadro retornou uma categoria inválida.");
   }
   return {
     id: row.id, author_id: row.author_id, title: row.title,
-    description: row.description, created_at: row.created_at, vote_count: row.vote_count,
+    description: row.description, category: row.category as IdeaCategory,
+    created_at: row.created_at, vote_count: row.vote_count,
     author_name: row.author_name ?? "Membro",
     voter_names: row.voter_names ?? [],
   };
@@ -68,14 +75,16 @@ export async function loadIdeaComments(ideaId: string): Promise<IdeaComment[]> {
 
 export async function createIdea(userId: string, draft: IdeaDraft) {
   const input: TablesInsert<"ideas"> = {
-    author_id: userId, title: draft.title, description: draft.description,
+    author_id: userId, title: draft.title, description: draft.description, category: draft.category,
   };
   const { error } = await supabase.from("ideas").insert(input);
   if (error) throw error;
 }
 
 export async function updateIdea(ideaId: string, draft: IdeaDraft) {
-  const changes: TablesUpdate<"ideas"> = { title: draft.title, description: draft.description };
+  const changes: TablesUpdate<"ideas"> = {
+    title: draft.title, description: draft.description, category: draft.category,
+  };
   const { data, error } = await supabase.from("ideas").update(changes)
     .eq("id", ideaId).select("id").maybeSingle();
   if (error) throw error;

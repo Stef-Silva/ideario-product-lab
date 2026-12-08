@@ -30,7 +30,8 @@ O Ideário é um espaço colaborativo para equipes compartilharem propostas de p
 ## Funcionalidades do projeto
 
 - Cadastro e login com e-mail e senha pelo Supabase Auth.
-- Publicação de ideias com título de até 80 caracteres e descrição de até 500 caracteres.
+- Publicação de ideias com título de até 80 caracteres, descrição de até 500 caracteres e categoria Produto, Marketing ou Interno.
+- Filtragem do quadro por categoria.
 - Ordenação das ideias por número de votos, com as mais recentes primeiro em caso de empate.
 - Votação e remoção do próprio voto, inclusive na própria ideia, com no máximo um voto por pessoa em cada ideia.
 - Exibição do autor e das pessoas que votaram em cada ideia.

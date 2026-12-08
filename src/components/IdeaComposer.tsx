@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import type { Idea, IdeaDraft } from "../lib/ideas";
+import { ideaCategories, type Idea, type IdeaDraft, type IdeaCategory } from "../lib/ideas";
 import StatusPanel from "./StatusPanel";
 
 type Props = {
@@ -14,6 +14,7 @@ const charCount = (value: string) => Array.from(value).length;
 function IdeaComposer({ initialIdea, isSaving, error, onCancel, onSave }: Props) {
   const [title, setTitle] = useState(initialIdea?.title ?? "");
   const [description, setDescription] = useState(initialIdea?.description ?? "");
+  const [category, setCategory] = useState<IdeaCategory>(initialIdea?.category ?? "Produto");
   const [validationError, setValidationError] = useState("");
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -30,7 +31,7 @@ function IdeaComposer({ initialIdea, isSaving, error, onCancel, onSave }: Props)
       return;
     }
     setValidationError("");
-    onSave({ title: cleanTitle, description: cleanDescription });
+    onSave({ title: cleanTitle, description: cleanDescription, category });
   };
 
   return (
@@ -42,12 +43,20 @@ function IdeaComposer({ initialIdea, isSaving, error, onCancel, onSave }: Props)
         {initialIdea ? "Editar ideia" : "Publique uma ideia"}
       </h2>
       <p className="mt-1 text-sm leading-6 text-slate-500">
-        {initialIdea ? "Ajuste o texto e salve quando estiver pronto." : "Compartilhe uma oportunidade de produto com a equipe."}
+        {initialIdea ? "Ajuste os detalhes e salve quando estiver pronto." : "Registre uma proposta para a equipe votar e acompanhar."}
       </p>
       {validationError ? <div className="mt-4"><StatusPanel tone="error">{validationError}</StatusPanel></div> : null}
       {error ? <div className="mt-4"><StatusPanel tone="error">{error}</StatusPanel></div> : null}
 
       <form className="mt-5 space-y-4" onSubmit={handleSubmit} noValidate>
+        <div>
+          <label htmlFor="idea-category" className="mb-1.5 block text-sm font-medium text-slate-700">Categoria</label>
+          <select id="idea-category" name="category" value={category}
+            onChange={(event) => { setCategory(event.target.value as IdeaCategory); setValidationError(""); }}
+            className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm outline-none transition focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100">
+            {ideaCategories.map((option) => <option key={option} value={option}>{option}</option>)}
+          </select>
+        </div>
         <div>
           <div className="mb-1.5 flex items-center justify-between">
             <label htmlFor="idea-title" className="text-sm font-medium text-slate-700">Título</label>

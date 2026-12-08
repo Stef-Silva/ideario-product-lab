@@ -91,6 +91,7 @@ export type Database = {
       ideas: {
         Row: {
           author_id: string
+          category: string
           created_at: string
           description: string
           id: string
@@ -100,6 +101,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           author_id: string
+          category?: string
           created_at?: string
           description?: string
           id?: string
@@ -108,6 +110,7 @@ export type Database = {
         }
         Update: {
           author_id?: string
+          category?: string
           created_at?: string
           description?: string
           id?: string
@@ -141,6 +144,7 @@ export type Database = {
         Row: {
           author_id: string | null
           author_name: string | null
+          category: string | null
           created_at: string | null
           description: string | null
           id: string | null
