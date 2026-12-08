@@ -6,6 +6,7 @@ import {
   updateIdeaComment,
   type IdeaComment,
 } from "../lib/ideas";
+import UserAvatar from "./UserAvatar";
 
 type Props = { ideaId: string; currentUserId: string };
 
@@ -127,27 +128,30 @@ function IdeaComments({ ideaId, currentUserId }: Props) {
             const isAuthor = comment.author_id === currentUserId;
             const isEditing = editingCommentId === comment.id;
             return (
-              <li key={comment.id} className="rounded-2xl bg-slate-50 px-4 py-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-xs font-semibold text-slate-700">{comment.author_name}<span className="ml-2 font-normal text-slate-400">{formatCommentDate(comment.created_at)}</span></p>
-                  {isAuthor && !isEditing ? <div className="flex gap-2">
-                    <button type="button" onClick={() => { setEditingCommentId(comment.id); setEditContent(comment.content); setActionError(""); }} className="text-xs font-semibold text-slate-600 hover:text-indigo-700">Editar</button>
-                    <button type="button" onClick={() => void handleDelete(comment)} className="text-xs font-semibold text-rose-600 hover:text-rose-700">Excluir</button>
-                  </div> : null}
-                </div>
-                {isEditing ? <form className="mt-3" onSubmit={(event) => void handleUpdate(event)}>
-                  <label className="sr-only" htmlFor={`edit-comment-${comment.id}`}>Editar comentário</label>
-                  <textarea id={`edit-comment-${comment.id}`} rows={2} value={editContent}
-                    onChange={(event) => setEditContent(limitCommentCharacters(event.target.value))}
-                    className="w-full resize-y rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 outline-none focus:border-indigo-300 focus:ring-2 focus:ring-indigo-100" />
-                  <div className="mt-2 flex items-center justify-between gap-3">
-                    <span className="text-xs text-slate-400">{countCharacters(editContent)}/300</span>
-                    <div className="flex gap-2">
-                      <button type="button" onClick={() => { setEditingCommentId(null); setEditContent(""); setActionError(""); }} className="rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-white">Cancelar</button>
-                      <button type="submit" disabled={isSaving || !editContent.trim()} className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50">{isSaving ? "Salvando…" : "Salvar"}</button>
-                    </div>
+              <li key={comment.id} className="flex gap-3 rounded-2xl bg-slate-50 px-4 py-3">
+                <UserAvatar name={comment.author_name} size="sm" />
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-xs font-semibold text-slate-700">{comment.author_name}<span className="ml-2 font-normal text-slate-400">{formatCommentDate(comment.created_at)}</span></p>
+                    {isAuthor && !isEditing ? <div className="flex gap-2">
+                      <button type="button" onClick={() => { setEditingCommentId(comment.id); setEditContent(comment.content); setActionError(""); }} className="text-xs font-semibold text-slate-600 hover:text-indigo-700">Editar</button>
+                      <button type="button" onClick={() => void handleDelete(comment)} className="text-xs font-semibold text-rose-600 hover:text-rose-700">Excluir</button>
+                    </div> : null}
                   </div>
-                </form> : <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-6 text-slate-600">{comment.content}</p>}
+                  {isEditing ? <form className="mt-3" onSubmit={(event) => void handleUpdate(event)}>
+                    <label className="sr-only" htmlFor={`edit-comment-${comment.id}`}>Editar comentário</label>
+                    <textarea id={`edit-comment-${comment.id}`} rows={2} value={editContent}
+                      onChange={(event) => setEditContent(limitCommentCharacters(event.target.value))}
+                      className="w-full resize-y rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 outline-none focus:border-indigo-300 focus:ring-2 focus:ring-indigo-100" />
+                    <div className="mt-2 flex items-center justify-between gap-3">
+                      <span className="text-xs text-slate-400">{countCharacters(editContent)}/300</span>
+                      <div className="flex gap-2">
+                        <button type="button" onClick={() => { setEditingCommentId(null); setEditContent(""); setActionError(""); }} className="rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-white">Cancelar</button>
+                        <button type="submit" disabled={isSaving || !editContent.trim()} className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50">{isSaving ? "Salvando…" : "Salvar"}</button>
+                      </div>
+                    </div>
+                  </form> : <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-6 text-slate-600">{comment.content}</p>}
+                </div>
               </li>
             );
           })}

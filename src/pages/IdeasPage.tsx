@@ -3,6 +3,7 @@ import type { User } from "@supabase/supabase-js";
 import IdeaCard from "../components/IdeaCard";
 import IdeaComposer from "../components/IdeaComposer";
 import StatusPanel from "../components/StatusPanel";
+import UserAvatar from "../components/UserAvatar";
 import {
   addIdeaVote, createIdea, deleteIdea, loadIdeaBoard, removeIdeaVote, updateIdea,
   ideaCategories, type Idea, type IdeaCategory, type IdeaDraft,
@@ -17,6 +18,10 @@ function errorCode(error: unknown) {
 }
 
 function IdeasPage({ user }: Props) {
+  const displayName = typeof user.user_metadata.display_name === "string"
+    ? user.user_metadata.display_name.trim()
+    : "";
+  const accountName = displayName || user.email || "Membro";
   const [ideas, setIdeas] = useState<Idea[]>([]);
   const [categoryFilter, setCategoryFilter] = useState<IdeaCategory | "Todas">("Todas");
   const [votedIdeaIds, setVotedIdeaIds] = useState<Set<string>>(new Set());
@@ -127,7 +132,11 @@ function IdeasPage({ user }: Props) {
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <span className="hidden max-w-56 truncate text-sm text-slate-500 sm:block">{user.email}</span>
+            <UserAvatar name={accountName} />
+            <div className="hidden min-w-0 sm:block">
+              <p className="max-w-48 truncate text-sm font-semibold text-slate-700">{accountName}</p>
+              {user.email ? <p className="max-w-48 truncate text-xs text-slate-500">{user.email}</p> : null}
+            </div>
             <button type="button" onClick={() => void handleSignOut()}
               className="rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-600 transition hover:border-indigo-200 hover:text-indigo-700">Sair</button>
           </div>
