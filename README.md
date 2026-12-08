@@ -1,5 +1,7 @@
 # Ideário — quadro colaborativo de ideias de produto
 
+![Capa do projeto Ideário](assets/Ideario-cover.png)
+
 O Ideário é um espaço colaborativo para equipes compartilharem propostas de produto, apoiar as ideias mais promissoras com votos e ajudar a orientar prioridades. A aplicação foi construída com React, TypeScript, Vite, Tailwind CSS e Supabase.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-brightgreen.svg)](LICENSE)
@@ -12,11 +14,9 @@ O Ideário é um espaço colaborativo para equipes compartilharem propostas de p
 ## Índice
 
 - [Funcionalidades do projeto](#funcionalidades-do-projeto)
-- [Demonstração](#demonstração)
 - [Capturas de tela](#capturas-de-tela)
   - [Login](#login)
-  - [Quadro principal](#quadro-principal)
-- [Testes de software](#testes-de-software)
+- [Verificações](#verificações)
 - [Tecnologias e linguagens](#tecnologias-e-linguagens)
   - [Bibliotecas e frameworks](#bibliotecas-e-frameworks)
   - [Estrutura do projeto](#estrutura-do-projeto)
@@ -35,23 +35,19 @@ O Ideário é um espaço colaborativo para equipes compartilharem propostas de p
 - Exibição do autor e das pessoas que votaram em cada ideia.
 - Edição e exclusão das próprias ideias.
 
-## Demonstração
-
-Assista à demonstração de publicação e votação: [Publicando ideia (MP4)](assets/Publicando%20ideia.mp4).
-
 ## Capturas de tela
-
-### Login
-
-![Tela de login do Ideário](assets/Login.png)
 
 ### Quadro principal
 
 ![Tela principal do Ideário](assets/Home.png)
 
-## Testes de software
+### Login
 
-O repositório não inclui uma suíte de testes automatizados nem logs de execução. As capturas acima documentam a interface e não representam resultados de testes. Há dois comandos de verificação disponíveis:
+![Tela de login do Ideário](assets/Login.png)
+
+## Verificações
+
+O projeto oferece estes comandos para conferir o código e preparar a versão de produção:
 
 - `npm run build` — valida os tipos TypeScript e gera a build de produção.
 - `npm run lint` — verifica o código com o ESLint.
@@ -76,10 +72,11 @@ O repositório não inclui uma suíte de testes automatizados nem logs de execu�
 
 ```text
 assets/
-├── Home.png            # Captura da tela principal
+├── Ideario-cover.png   # Capa do projeto
 └── Login.png           # Captura da tela de login
 src/
-├── components/          # Formulários, cards e componentes reutilizáveis
+├── App.tsx              # Rotas e estado de autenticação
+├── components/          # Formulário, cards e mensagens de estado
 ├── pages/               # Telas de autenticação e do quadro
 ├── lib/
 │   ├── ideas.ts         # Consultas e ações sobre ideias e votos
@@ -94,11 +91,11 @@ supabase/
 
 Você precisa de Node.js (versão 20.19+ ou 22.12+), npm e de um projeto Supabase configurado com as migrations deste repositório aplicadas.
 
-1. Clone o repositório, substituindo os exemplos pelo endereço e nome reais:
+1. Clone o repositório e entre na pasta do projeto:
 
    ```bash
-   git clone https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git
-   cd SEU-REPOSITORIO
+   git clone https://github.com/Stef-Silva/ideario-product-lab.git
+   cd ideario-product-lab
    ```
 
 2. Instale as dependências:

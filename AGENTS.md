@@ -11,13 +11,16 @@ As pessoas podem votar nas propostas para destacar as mais promissoras e ajudar 
 - Tailwind CSS
 - Supabase: Postgres e Auth, integrado pelo cliente `supabase-js`
 
-## Estrutura planejada
+## Estrutura atual
 
-- `src/components/` — componentes reutilizáveis da interface
-- `src/pages/` — páginas e telas da aplicação
+- `src/App.tsx` — rotas e estado de autenticação
+- `src/components/` — formulário, cards e mensagens de estado
+- `src/pages/` — telas de autenticação e do quadro
+- `src/lib/ideas.ts` — consultas e ações sobre ideias e votos
 - `src/lib/supabase.ts` — configuração e cliente Supabase
-- `src/types/` — tipos compartilhados da aplicação
+- `src/types/database.ts` — tipos do banco
 - `supabase/migrations/` — migrations versionadas do banco
+- `assets/` — capturas de tela e demonstração
 
 ## Regras de banco de dados
 
