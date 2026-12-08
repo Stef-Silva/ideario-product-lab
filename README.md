@@ -16,6 +16,7 @@ O Ideário é um espaço colaborativo para equipes compartilharem propostas de p
 - [Funcionalidades do projeto](#funcionalidades-do-projeto)
 - [Capturas de tela](#capturas-de-tela)
   - [Login](#login)
+  - [Quadro principal](#quadro-principal)
 - [Verificações](#verificações)
 - [Tecnologias e linguagens](#tecnologias-e-linguagens)
   - [Bibliotecas e frameworks](#bibliotecas-e-frameworks)
@@ -37,13 +38,13 @@ O Ideário é um espaço colaborativo para equipes compartilharem propostas de p
 
 ## Capturas de tela
 
-### Quadro principal
-
-![Tela principal do Ideário](assets/Home.png)
-
 ### Login
 
 ![Tela de login do Ideário](assets/Login.png)
+
+### Quadro principal
+
+![Tela principal do Ideário](assets/Home.png)
 
 ## Verificações
 
