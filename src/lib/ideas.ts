@@ -13,6 +13,14 @@ export type Idea = {
   voter_names: string[];
 };
 export type IdeaDraft = { title: string; description: string };
+export type IdeaComment = {
+  id: string;
+  idea_id: string;
+  author_id: string;
+  content: string;
+  created_at: string;
+  author_name: string;
+};
 
 function normalizeIdea(row: IdeaBoardRow): Idea {
   if (row.id === null || row.author_id === null || row.title === null ||
@@ -39,6 +47,23 @@ export async function loadIdeaBoard(userId: string) {
     ideas: boardResult.data.map(normalizeIdea),
     votedIdeaIds: new Set(votesResult.data.map((vote) => vote.idea_id)),
   };
+}
+
+export async function loadIdeaComments(ideaId: string): Promise<IdeaComment[]> {
+  const { data, error } = await supabase.from("idea_comments").select("id, idea_id, author_id, content, created_at")
+    .eq("idea_id", ideaId).order("created_at", { ascending: true });
+  if (error) throw error;
+  if (data.length === 0) return [];
+
+  const authorIds = [...new Set(data.map((comment) => comment.author_id))];
+  const { data: profiles, error: profilesError } = await supabase.from("profiles")
+    .select("id, display_name").in("id", authorIds);
+  if (profilesError) throw profilesError;
+  const namesById = new Map(profiles.map((profile) => [profile.id, profile.display_name]));
+  return data.map((comment) => ({
+    ...comment,
+    author_name: namesById.get(comment.author_id) ?? "Membro",
+  }));
 }
 
 export async function createIdea(userId: string, draft: IdeaDraft) {
@@ -74,4 +99,25 @@ export async function removeIdeaVote(ideaId: string, userId: string) {
   const { error } = await supabase.from("idea_votes").delete()
     .eq("idea_id", ideaId).eq("user_id", userId);
   if (error) throw error;
+}
+
+export async function createIdeaComment(ideaId: string, authorId: string, content: string) {
+  const input: TablesInsert<"idea_comments"> = { idea_id: ideaId, author_id: authorId, content };
+  const { error } = await supabase.from("idea_comments").insert(input);
+  if (error) throw error;
+}
+
+export async function updateIdeaComment(commentId: string, content: string) {
+  const changes: TablesUpdate<"idea_comments"> = { content };
+  const { data, error } = await supabase.from("idea_comments").update(changes)
+    .eq("id", commentId).select("id").maybeSingle();
+  if (error) throw error;
+  if (!data) throw new Error("O comentário não está disponível para edição.");
+}
+
+export async function deleteIdeaComment(commentId: string) {
+  const { data, error } = await supabase.from("idea_comments").delete()
+    .eq("id", commentId).select("id").maybeSingle();
+  if (error) throw error;
+  if (!data) throw new Error("O comentário não está disponível para exclusão.");
 }

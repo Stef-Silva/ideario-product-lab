@@ -14,6 +14,46 @@ export type Database = {
   }
   public: {
     Tables: {
+      idea_comments: {
+        Row: {
+          author_id: string
+          content: string
+          created_at: string
+          id: string
+          idea_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_id: string
+          content: string
+          created_at?: string
+          id?: string
+          idea_id: string
+        }
+        Update: {
+          author_id?: string
+          content?: string
+          created_at?: string
+          id?: string
+          idea_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "idea_comments_idea_id_fkey"
+            columns: ["idea_id"]
+            isOneToOne: false
+            referencedRelation: "idea_board"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "idea_comments_idea_id_fkey"
+            columns: ["idea_id"]
+            isOneToOne: false
+            referencedRelation: "ideas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       idea_votes: {
         Row: {
           created_at: string
@@ -82,6 +122,7 @@ export type Database = {
           display_name: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name: string
@@ -108,22 +149,6 @@ export type Database = {
           voter_names: string[] | null
         }
         ComputedFields: never
-        Insert: {
-          author_id?: string | null
-          created_at?: string | null
-          description?: string | null
-          id?: string | null
-          title?: string | null
-          vote_count?: number | null
-        }
-        Update: {
-          author_id?: string | null
-          created_at?: string | null
-          description?: string | null
-          id?: string | null
-          title?: string | null
-          vote_count?: number | null
-        }
         Relationships: []
       }
     }

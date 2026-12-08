@@ -35,6 +35,7 @@ O Ideário é um espaço colaborativo para equipes compartilharem propostas de p
 - Votação e remoção do próprio voto, inclusive na própria ideia, com no máximo um voto por pessoa em cada ideia.
 - Exibição do autor e das pessoas que votaram em cada ideia.
 - Edição e exclusão das próprias ideias.
+- Comentários de até 300 caracteres nas ideias; usuários autenticados podem ler todos e editar ou excluir apenas os próprios.
 
 ## Capturas de tela
 
@@ -154,6 +155,7 @@ Antes de alterar o projeto, consulte o `AGENTS.md`. Mantenha o código e os iden
 ## Licença
 
 Este projeto está licenciado sob a licença MIT. Consulte o arquivo [LICENSE](LICENSE) para ver o texto completo.
+
 
 
 

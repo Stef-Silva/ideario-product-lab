@@ -26,6 +26,7 @@ As pessoas podem votar nas propostas para destacar as mais promissoras e ajudar 
 
 - Habilitar RLS em toda tabela.
 - Definir políticas explícitas para cada tabela, cobrindo as operações necessárias.
+- `public.idea_comments`: usuários autenticados podem ler e publicar comentários de 1 a 300 caracteres; apenas a pessoa autora pode editar ou apagar o próprio comentário.
 - Fazer toda mudança de schema por meio de migration versionada em `supabase/migrations/`.
 - Nunca incluir nem usar a chave `service_role` no frontend.
 
@@ -53,3 +54,6 @@ As pessoas podem votar nas propostas para destacar as mais promissoras e ajudar 
 1. Planejar antes de implementar e apresentar um plano curto para a tarefa.
 2. Antes de aplicar qualquer mudança no banco, mostrar o SQL proposto e aguardar a aprovação.
 3. Ao final de cada tarefa, rodar `npm run build` e `npm run lint`.
+
+
+
