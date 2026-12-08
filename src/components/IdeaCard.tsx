@@ -1,5 +1,6 @@
 import type { Idea } from "../lib/ideas";
 import IdeaComments from "./IdeaComments";
+import UserAvatar from "./UserAvatar";
 
 type Props = {
   idea: Idea; currentUserId: string; hasVoted: boolean; isVoting: boolean;
@@ -36,9 +37,19 @@ function IdeaCard({ idea, currentUserId, hasVoted, isVoting, onToggleVote, onEdi
           <span className="mt-0.5 text-[11px] font-medium">{isVoting ? "…" : hasVoted ? "Votado" : "Votar"}</span>
         </button>
       </div>
-      <div className="mt-4 text-xs text-slate-500" aria-label="Pessoas que votaram nesta ideia">
-        <span className="font-semibold text-slate-600">{idea.voter_names.length === 1 ? "Votou: " : idea.voter_names.length > 1 ? "Votaram: " : "Votos: "}</span>
-        {idea.voter_names.length ? idea.voter_names.join(", ") : "ninguém ainda"}
+      <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-slate-500" role="group" aria-label="Pessoas que votaram nesta ideia">
+        {idea.voter_names.length > 0 ? <div className="flex shrink-0 items-center -space-x-2" aria-hidden="true">
+          {idea.voter_names.slice(0, 5).map((name, index) => <span key={`${name}-${index}`} className="rounded-full ring-2 ring-white">
+            <UserAvatar name={name} size="sm" />
+          </span>)}
+          {idea.voter_names.length > 5 ? <span className="grid size-8 place-items-center rounded-full bg-indigo-200 text-[10px] font-semibold text-indigo-800 ring-2 ring-white">
+            +{idea.voter_names.length - 5}
+          </span> : null}
+        </div> : null}
+        <p className="min-w-0">
+          <span className="font-semibold text-slate-600">{idea.voter_names.length === 1 ? "Votou: " : idea.voter_names.length > 1 ? "Votaram: " : "Votos: "}</span>
+          {idea.voter_names.length ? idea.voter_names.join(", ") : "ninguém ainda"}
+        </p>
       </div>
       {isAuthor ? <div className="mt-5 flex gap-2 border-t border-slate-100 pt-4">
         <button type="button" onClick={onEdit} className="rounded-lg px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-100">Editar</button>
